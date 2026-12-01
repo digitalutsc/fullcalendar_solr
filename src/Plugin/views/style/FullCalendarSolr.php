@@ -2,6 +2,7 @@
 
 namespace Drupal\fullcalendar_solr\Plugin\views\style;
 
+use Drupal\Component\Utility\Html;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\search_api\Query\ConditionGroupInterface;
 use Drupal\views\Plugin\views\style\StylePluginBase;
@@ -306,8 +307,9 @@ class FullCalendarSolr extends StylePluginBase {
       }
       // Store the date string so that it can be used in the error message, if
       // necessary.  Strip HTML tags from dates so users don't run into problems
-      // like Date fields wrapping their output with metadata.
-      $date_string = strip_tags($date_markup->__toString());
+      // like Date fields wrapping their output with metadata, and decode the
+      // HTML entities of the rendered text.
+      $date_string = Html::decodeEntities(strip_tags($date_markup->__toString()));
 
       // Check if date contains only year value.
       if (is_numeric($date_string)) {
@@ -340,7 +342,7 @@ class FullCalendarSolr extends StylePluginBase {
     if (empty($url_markup)) {
       return '';
     }
-    return strip_tags($url_markup->__toString());
+    return Html::decodeEntities(strip_tags($url_markup->__toString()));
   }
 
   /**
