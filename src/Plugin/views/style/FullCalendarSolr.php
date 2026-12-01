@@ -280,6 +280,7 @@ class FullCalendarSolr extends StylePluginBase {
         'fullcalendar_options' => $this->options['fullcalendar_options'],
         'heading_text' => $this->options['heading_text'],
         'direct_to_item' => $this->options['direct_to_item'],
+        'classes' => $this->options['classes'],
       ],
       '#rows' => [
         'events' => $events,
