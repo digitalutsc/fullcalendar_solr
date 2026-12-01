@@ -3,6 +3,7 @@
 namespace Drupal\fullcalendar_solr\Plugin\views\style;
 
 use Drupal\Component\Utility\Html;
+use Drupal\Component\Utility\UrlHelper;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\search_api\Query\ConditionGroupInterface;
 use Drupal\views\Plugin\views\style\StylePluginBase;
@@ -342,7 +343,8 @@ class FullCalendarSolr extends StylePluginBase {
     if (empty($url_markup)) {
       return '';
     }
-    return Html::decodeEntities(strip_tags($url_markup->__toString()));
+    // The JavaScript opens this URL, so drop protocols like "javascript:".
+    return UrlHelper::stripDangerousProtocols(Html::decodeEntities(strip_tags($url_markup->__toString())));
   }
 
   /**
